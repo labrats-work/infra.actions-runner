@@ -1,8 +1,8 @@
 diff --git a/src/Runner.Worker/Handlers/ContainerActionHandler.cs b/src/Runner.Worker/Handlers/ContainerActionHandler.cs
-index 099495c..9bf611e 100644
+index 099495c..0bbbbc5 100644
 --- a/src/Runner.Worker/Handlers/ContainerActionHandler.cs
 +++ b/src/Runner.Worker/Handlers/ContainerActionHandler.cs
-@@ -234,7 +234,14 @@ namespace GitHub.Runner.Worker.Handlers
+@@ -234,7 +234,15 @@ namespace GitHub.Runner.Worker.Handlers
                  Environment["ACTIONS_ID_TOKEN_REQUEST_URL"] = generateIdTokenUrl;
                  Environment["ACTIONS_ID_TOKEN_REQUEST_TOKEN"] = systemConnection.Authorization.Parameters[EndpointAuthorizationParameters.AccessToken];
              }
@@ -12,6 +12,7 @@ index 099495c..9bf611e 100644
 +            var resultsUrlOverride = System.Environment.GetEnvironmentVariable("ACTIONS_RESULTS_URL");
 +            if (!string.IsNullOrEmpty(resultsUrlOverride))
 +            {
++                ExecutionContext.Debug("ACTIONS_RESULTS_URL override applied to container action");
 +                Environment["ACTIONS_RESULTS_URL"] = resultsUrlOverride;
 +            }
 +            else if (systemConnection.Data.TryGetValue("ResultsServiceUrl", out var resultsUrl) && !string.IsNullOrEmpty(resultsUrl))
@@ -19,10 +20,10 @@ index 099495c..9bf611e 100644
                  Environment["ACTIONS_RESULTS_URL"] = resultsUrl;
              }
 diff --git a/src/Runner.Worker/Handlers/NodeScriptActionHandler.cs b/src/Runner.Worker/Handlers/NodeScriptActionHandler.cs
-index 85ff327..fa8f309 100644
+index 85ff327..068cef6 100644
 --- a/src/Runner.Worker/Handlers/NodeScriptActionHandler.cs
 +++ b/src/Runner.Worker/Handlers/NodeScriptActionHandler.cs
-@@ -68,7 +68,14 @@ namespace GitHub.Runner.Worker.Handlers
+@@ -68,7 +68,15 @@ namespace GitHub.Runner.Worker.Handlers
                  Environment["ACTIONS_ID_TOKEN_REQUEST_URL"] = generateIdTokenUrl;
                  Environment["ACTIONS_ID_TOKEN_REQUEST_TOKEN"] = systemConnection.Authorization.Parameters[EndpointAuthorizationParameters.AccessToken];
              }
@@ -32,6 +33,7 @@ index 85ff327..fa8f309 100644
 +            var resultsUrlOverride = System.Environment.GetEnvironmentVariable("ACTIONS_RESULTS_URL");
 +            if (!string.IsNullOrEmpty(resultsUrlOverride))
 +            {
++                ExecutionContext.Debug("ACTIONS_RESULTS_URL override applied to node action");
 +                Environment["ACTIONS_RESULTS_URL"] = resultsUrlOverride;
 +            }
 +            else if (systemConnection.Data.TryGetValue("ResultsServiceUrl", out var resultsUrl) && !string.IsNullOrEmpty(resultsUrl))

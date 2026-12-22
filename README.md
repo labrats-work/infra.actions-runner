@@ -39,6 +39,12 @@ Your cache server must proxy non-cache traffic (artifacts, job summaries) to Git
 - The stock image tag in the `Dockerfile` is the only version pin; Dependabot bumps it.
 - The build reads the upstream commit stamped into that image's `Runner.Sdk.dll`, fetches exactly that commit, applies `patches/`, installs the .NET SDK pinned in upstream's `global.json`, and compiles. The result replaces the stock `bin/`; `externals/` and scripts stay as shipped.
 - It fails if a patch stops applying or NuGet audit reports a vulnerable package. Pull requests build without publishing; each merge to `main` publishes the next semver tag (no `latest`).
+- `tests/smoke.sh` runs before any push: the runner version matches the pin, the patch is in the compiled worker, and the image starts as `runner`.
+- Each release carries an SBOM and a signed build attestation. To check that a tag was built by this repository:
+
+  ```
+  gh attestation verify oci://ghcr.io/labrats-work/infra.actions-runner:<version> --owner labrats-work
+  ```
 
 GitHub stops sending jobs to runners that fall too far behind the latest release, so keep consumers on a recent tag.
 
@@ -47,6 +53,7 @@ GitHub stops sending jobs to runners that fall too far behind the latest release
 ```
 Dockerfile                 build stage (source + patches) over the stock image
 patches/                   patches applied to upstream actions/runner
+tests/smoke.sh             checks the built image before it is pushed
 .github/workflows/image.yml  PR build; release + push on main
 .github/dependabot.yml     stock image and action bumps
 ```
