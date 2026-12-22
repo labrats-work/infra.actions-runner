@@ -5,9 +5,10 @@
 # The build compiles exactly the upstream commit stamped into that image's
 # Runner.Sdk.dll, using the .NET SDK version from upstream's global.json, and
 # fails if a patch no longer applies or NuGet reports a vulnerable package.
-FROM ghcr.io/actions/actions-runner:2.338.2 AS runner-stock
+FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f AS runner-stock
 
-FROM ubuntu:24.04 AS runner-build
+# LTS only: libicu74 below is specific to 24.04 (see the ignore in .github/dependabot.yml).
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 AS runner-build
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl git libicu74 && \
