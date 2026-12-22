@@ -12,7 +12,8 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 in_image() { docker run --rm --entrypoint "$1" "$image" "${@:2}"; }
 
 want=$(sed -nE 's|^FROM ghcr\.io/actions/actions-runner:([0-9.]+).*|\1|p' "$dockerfile")
-got=$(in_image /home/runner/bin/Runner.Listener --version)
+# The runner also prints its trace log; the version is on a line of its own.
+got=$(in_image /home/runner/bin/Runner.Listener --version | grep -xE '[0-9]+\.[0-9]+\.[0-9]+' || true)
 [ -n "$want" ] && [ "$got" = "$want" ] || fail "runner is '$got', the Dockerfile pins '$want'"
 echo "ok: runner $got"
 
