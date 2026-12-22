@@ -9,9 +9,16 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore
+    # Ubuntu LTS releases only, moved by hand with the libicu package name.
+    ignore:
+      - dependency-name: ubuntu
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
     commit-message:
       prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
