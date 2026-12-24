@@ -1,6 +1,0 @@
-category: infra
-name: actions-runner
-layer: 1
-environment: [prod]
-pair-with: none
-disabled_checks: []
